@@ -48,8 +48,10 @@ pub fn writeDemo(writer: *Io.Writer, options: Options) Io.Writer.Error!void {
 }
 
 const demo_text =
+    // ziglint-ignore: Z024
     \\  ┌──────────────────────────────────────────┐
     \\  │ prismacat: themed truecolor terminal cat │
+    // ziglint-ignore: Z024
     \\  └──────────────────────────────────────────┘
     \\        /\_/\\
     \\       ( o.o )  rainbows, but make them weird
