@@ -41,10 +41,10 @@
               just
               lolcat
               oxipng
-              zig_0_16
+              zig_0_17
               zigdoc
               ziglint
-              zls_0_16
+              zls_0_17
             ];
           };
         };

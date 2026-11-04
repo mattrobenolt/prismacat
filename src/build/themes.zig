@@ -44,25 +44,26 @@ const fallback_keys = [_][]const u8{
 
 pub fn module(b: *Build) *Build.Module {
     const schemes = b.dependency("iterm2_color_schemes", .{});
-    const generated_file = writeGeneratedThemes(b, schemes.path("windowsterminal"));
+    const schemes_path = schemes.path("windowsterminal");
+    b.dependOnDirectoryContents(schemes_path);
+    const generated_file = writeGeneratedThemes(b, schemes.builder.root);
     return b.createModule(.{ .root_source_file = generated_file });
 }
 
-fn writeGeneratedThemes(b: *Build, schemes_path: Build.LazyPath) Build.LazyPath {
-    const contents = generate(b, schemes_path) catch @panic("failed to generate themes");
+fn writeGeneratedThemes(b: *Build, schemes_root: Build.Cache.Path) Build.LazyPath {
+    const contents = generate(b, schemes_root) catch @panic("failed to generate themes");
     const write_files = b.addWriteFiles();
     return write_files.add("generated_themes.zig", contents);
 }
 
-fn generate(b: *Build, schemes_path: Build.LazyPath) ![]const u8 {
+fn generate(b: *Build, schemes_root: Build.Cache.Path) ![]const u8 {
     var arena_state: std.heap.ArenaAllocator = .init(b.allocator);
     defer arena_state.deinit();
 
     const allocator = arena_state.allocator();
     const io = b.graph.io;
-    const path = try schemes_path.getPath4(b, null);
 
-    var dir = try path.root_dir.handle.openDir(io, path.sub_path, .{ .iterate = true });
+    var dir = try schemes_root.openDir(io, "windowsterminal", .{ .iterate = true });
     defer dir.close(io);
 
     var file_names: std.ArrayList([]const u8) = .empty;

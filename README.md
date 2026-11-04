@@ -141,7 +141,7 @@ Or add the overlay to a flake and use `pkgs.prismacat`:
 
 ## Building
 
-This project targets Zig `0.16`.
+This project targets Zig `0.17`.
 
 ```sh
 zig build
