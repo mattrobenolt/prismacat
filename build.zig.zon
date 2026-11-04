@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .iterm2_color_schemes = .{
-            .url = "git+https://github.com/mbadolato/iTerm2-Color-Schemes.git#7335c0a83e052f459558c6db22661c9c8a787a14",
-            .hash = "N-V-__8AAMuLQALdOKtuVKyMmAEIAB3oxU5uvLB4-dQVKth3",
+            .url = "https://github.com/mbadolato/iTerm2-Color-Schemes/archive/refs/tags/release-20261102-150615-3d8a6a1.tar.gz",
+            .hash = "N-V-__8AACTi2QNoTsTmFo0fy21ahZkhx_K3gAkr87RB8UBT",
         },
     },
     .paths = .{
