@@ -1,12 +1,13 @@
 const std = @import("std");
 
+const zon = @import("build.zig.zon");
 const themes = @import("src/build/themes.zig");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
     const build_options = b.addOptions();
-    build_options.addOption([]const u8, "version", @import("build.zig.zon").version);
+    build_options.addOption([]const u8, "version", zon.version);
 
     const mod = b.addModule("prismacat", .{
         .root_source_file = b.path("src/root.zig"),
