@@ -14,9 +14,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: baskingspot/gh-actions/actions/setup-zig@a8c8fd0d7e28ac1ceffd1c0eb4dc642f09756c60 # v0.13.3
-        with:
-          version: 0.17.1
+      - uses: baskingspot/gh-actions/actions/setup-zig@aaac88c6e515fef8f63e667605da5a8a2e18e9f4 # v0.14.1
 
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
