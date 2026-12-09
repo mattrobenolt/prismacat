@@ -1,50 +1,41 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    mattware = {
-      url = "github:mattrobenolt/nixpkgs";
+    flake-parts.follows = "baskingspot/flake-parts";
+    baskingspot = {
+      url = "github:baskingspot/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs =
-    inputs@{
-      flake-parts,
-      nixpkgs,
-      mattware,
-      ...
-    }:
+    inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "aarch64-darwin"
+      # The Zig toolchain comes from build.zig.zon: minimum_zig_version names
+      # the release line, and the newest patch in it is the compiler.
+      imports = with inputs.baskingspot.flakeModules; [
+        base
+        (zig.fromBuildZon ./build.zig.zon)
       ];
 
       perSystem =
-        { system, ... }:
-        let
-          pkgs = import nixpkgs {
-            inherit system;
-            overlays = [ mattware.overlays.default ];
-          };
-        in
+        { pkgs, config, ... }:
         {
           devShells.default = pkgs.mkShell {
+            inputsFrom = with config.devShells; [
+              base
+              zig
+            ];
+
+            # Tools for the justfile recipes, on top of base and zig.
             packages = with pkgs; [
               charm-freeze
               cowsay
               figlet
               fortune
               goreleaser
-              just
               lolcat
               oxipng
-              zig_0_17
-              zigdoc
-              ziglint
-              zls_0_17
             ];
           };
         };
