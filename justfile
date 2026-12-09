@@ -10,7 +10,7 @@ build:
 [doc("Build an optimized prismacat binary for the current host")]
 [group("build")]
 release-build:
-    zig build -Doptimize=ReleaseFast -Dcpu=baseline
+    zig build -Doptimize=fast -Dcpu=baseline
 
 [doc("Run the Zig test suite")]
 [group("test")]
