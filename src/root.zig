@@ -13,6 +13,10 @@ pub const themes = generated_themes.themes;
 const ThemeMap = std.StaticStringMapWithEql(Theme, std.static_string_map.eqlAsciiIgnoreCase);
 
 const theme_map: ThemeMap = .initComptime(blk: {
+    // Hashing a name is a case-insensitive comparison, which is a loop of its
+    // own, so the default quota of 1000 stops being enough once the scheme
+    // list passes a thousand entries.
+    @setEvalBranchQuota(themes.len * 64);
     var kvs: [themes.len]struct { []const u8, Theme } = undefined;
     for (themes, 0..) |theme, idx| kvs[idx] = .{ theme.name, theme };
     break :blk kvs;
