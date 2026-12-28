@@ -1,11 +1,12 @@
 const std = @import("std");
+const assert = std.debug.assert;
 const Io = std.Io;
 const mem = std.mem;
 const testing = std.testing;
-const assert = std.debug.assert;
 const utf8ValidateSlice = std.unicode.utf8ValidateSlice;
 
 const generated_themes = @import("generated_themes");
+
 pub const Color = generated_themes.Color;
 pub const Theme = generated_themes.Theme;
 pub const themes = generated_themes.themes;
@@ -217,5 +218,5 @@ test "colorize resets output" {
 
     const output = writer.buffered();
     try testing.expect(mem.find(u8, output, "\x1b[38;2;") != null);
-    try testing.expect(mem.endsWith(u8, output, "\x1b[0m"));
+    try testing.expectStringEndsWith(output, "\x1b[0m");
 }

@@ -1,8 +1,8 @@
 const std = @import("std");
 const Io = std.Io;
 const mem = std.mem;
-const process = std.process;
 const Allocator = mem.Allocator;
+const process = std.process;
 const build_options = @import("build_options");
 
 const prismacat = @import("prismacat");

@@ -1,9 +1,9 @@
 const std = @import("std");
-const Io = std.Io;
 const Build = std.Build;
+const parseInt = std.fmt.parseInt;
+const Io = std.Io;
 const mem = std.mem;
 const Allocator = mem.Allocator;
-const parseInt = std.fmt.parseInt;
 
 const Color = struct {
     r: u8,
