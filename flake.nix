@@ -15,6 +15,7 @@
       # the release line, and the newest patch in it is the compiler.
       imports = with inputs.baskingspot.flakeModules; [
         base
+        shed
         (zig.fromBuildZon ./build.zig.zon)
       ];
 
@@ -24,6 +25,7 @@
           devShells.default = pkgs.mkShell {
             inputsFrom = with config.devShells; [
               base
+              shed
               zig
             ];
 
